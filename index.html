@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>沖繩夏日自駕遊 🌺</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --teal:#2DC5B4;--teal-d:#1FA898;--teal-bg:#E6F8F6;
+  --sky:#5BA4CF;--sky-bg:#EBF7FC;
+  --text:#1A2E35;--text2:#4A6572;--text3:#8AAAB5;
+  --bg:#EEF8FA;--white:#fff;
+  --r:16px;--rp:30px;
+}
+html,body{height:100%;background:var(--bg)}
+body{font-family:'Noto Sans TC',sans-serif;color:var(--text);font-size:14px;max-width:430px;margin:0 auto;padding-bottom:80px;overflow-x:hidden}
+
+/* ── HEADER ── */
+.hdr{background:var(--teal);padding:20px 18px 44px;color:#fff;position:relative;overflow:hidden}
+.hdr::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:28px;background:var(--bg);border-radius:28px 28px 0 0}
+.hdr-top{display:flex;justify-content:space-between;align-items:flex-start}
+.hdr h1{font-size:21px;font-weight:700;line-height:1.25;margin-top:6px}
+.hdr-sub{font-size:12px;opacity:.85;margin-top:3px}
+.hdr-icons{display:flex;gap:8px;flex-shrink:0}
+.hdr-btn{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.22);border:none;color:#fff;cursor:pointer;font-size:17px;display:flex;align-items:center;justify-content:center}
+.sync-dot{width:8px;height:8px;border-radius:50%;background:#4ade80;flex-shrink:0;margin-top:1px}
+.sync-dot.syncing{background:#f59e0b;animation:pulse 1s infinite}
+.sync-dot.err{background:#f87171}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* ── DAY TABS ── */
+.dtabs-wrap{padding:0 18px;margin-top:-14px;position:relative;z-index:2}
+.dtabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.dtabs::-webkit-scrollbar{display:none}
+.dtab{flex-shrink:0;background:var(--white);border:1.5px solid #C8E8EF;border-radius:var(--rp);padding:9px 16px;cursor:pointer;text-align:center;transition:.15s}
+.dtab.active{background:var(--teal);border-color:var(--teal);color:#fff}
+.dtab-d{font-size:15px;font-weight:700;display:block;line-height:1.2}
+.dtab-l{font-size:10px;display:block;margin-top:2px;opacity:.75}
+
+/* ── CONTENT ── */
+.page{padding:14px 18px 0;display:none}
+.page.active{display:block}
+
+/* ── DAY HERO ── */
+.day-hero{background:var(--teal);border-radius:var(--r);padding:14px 16px;color:#fff;display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.dh-icon{font-size:34px;flex-shrink:0}
+.dh-info h2{font-size:15px;font-weight:700}
+.dh-meta{font-size:12px;opacity:.85;margin-top:3px}
+.dh-wx{font-size:11px;opacity:.72;margin-top:2px}
+
+/* ── SECTION LABEL ── */
+.slabel{font-size:11px;font-weight:700;color:var(--text3);letter-spacing:.7px;text-transform:uppercase;margin:14px 0 8px}
+
+/* ── TIMELINE ── */
+.timeline{padding-left:44px;position:relative}
+.timeline::before{content:'';position:absolute;left:17px;top:8px;bottom:8px;width:2px;background:#CBE9EF;border-radius:2px}
+.titem{position:relative;margin-bottom:6px}
+.ttime{position:absolute;left:-44px;top:16px;font-size:10px;font-weight:700;color:var(--teal-d);width:36px;text-align:right;line-height:1.2}
+.tdot{position:absolute;left:-27px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--teal);border:2.5px solid var(--bg);outline:2px solid var(--teal)}
+.tdot.food{background:#FF8C69;outline-color:#FF8C69}
+.tdot.hotel{background:#F7B731;outline-color:#F7B731}
+.tdot.minor{width:8px;height:8px;background:var(--text3);outline-color:var(--text3);left:-25px;top:18px}
+
+/* ── SPOT CARD ── */
+.card{background:var(--white);border-radius:14px;padding:13px 14px;border:1px solid #DFF0F5;margin-bottom:0}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.card-name{font-size:14px;font-weight:700;flex:1;line-height:1.35}
+.badge{padding:3px 10px;border-radius:var(--rp);font-size:10px;font-weight:700;white-space:nowrap;flex-shrink:0}
+.b-sight{background:#E6F8F6;color:#0F6E56}
+.b-food{background:#FFF0EB;color:#C04A20}
+.b-hotel{background:#FEF9E7;color:#8B6914}
+.b-shop{background:#EEF0FF;color:#3A35A0}
+.b-move{background:#F3F4F6;color:#4B5563}
+.card-sub{font-size:12px;color:var(--text2);margin-top:6px;line-height:1.55}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.tag{padding:3px 9px;border-radius:var(--rp);font-size:11px;font-weight:500}
+.tag-teal{background:var(--teal-bg);color:#0F6E56}
+.tag-orange{background:#FFF0EB;color:#C04A20}
+.tag-gray{background:#F3F4F6;color:#4A6572}
+.card-tip{background:#FFFBEA;border-left:3px solid #F7B731;border-radius:0 10px 10px 0;padding:9px 11px;margin-top:8px;font-size:12px;color:#7A5A00;line-height:1.5}
+.card-actions{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+.btn-nav{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:var(--rp);background:var(--teal);color:#fff;font-size:12px;font-weight:700;border:none;cursor:pointer;text-decoration:none}
+.btn-sec{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:var(--rp);background:var(--teal-bg);color:var(--teal-d);font-size:12px;font-weight:700;border:none;cursor:pointer}
+.photo-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.photo-thumb{width:56px;height:56px;border-radius:8px;object-fit:cover}
+.photo-add{width:56px;height:56px;border-radius:8px;border:2px dashed #C8E8EF;background:var(--teal-bg);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:22px;color:var(--text3)}
+
+/* ── NOTE MODAL ── */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;align-items:flex-end;justify-content:center}
+.modal-bg.open{display:flex}
+.modal{background:#fff;border-radius:20px 20px 0 0;padding:20px 18px 32px;width:100%;max-width:430px}
+.modal h3{font-size:15px;font-weight:700;margin-bottom:12px}
+.modal textarea{width:100%;border:1px solid #DFF0F5;border-radius:10px;padding:10px 12px;font-size:13px;font-family:inherit;height:100px;resize:none;outline:none;color:var(--text)}
+.modal-btns{display:flex;gap:8px;margin-top:10px}
+.modal-save{flex:1;padding:10px;border-radius:var(--rp);background:var(--teal);color:#fff;font-size:14px;font-weight:700;border:none;cursor:pointer}
+.modal-cancel{padding:10px 16px;border-radius:var(--rp);background:#F3F4F6;color:var(--text2);font-size:14px;font-weight:700;border:none;cursor:pointer}
+
+/* ── AQUA ROUTE ── */
+.aqua-box{background:var(--sky-bg);border-radius:12px;padding:11px 13px;margin-top:8px}
+.aqua-title{font-size:11px;font-weight:700;color:#0C6E8A;margin-bottom:7px}
+.aqua-row{display:flex;gap:8px;margin-bottom:5px;align-items:flex-start}
+.aqua-row:last-child{margin-bottom:0}
+.aqua-dot{width:7px;height:7px;border-radius:50%;background:var(--sky);flex-shrink:0;margin-top:5px}
+.aqua-text{font-size:12px;color:var(--text2);flex:1;line-height:1.45}
+.aqua-dur{font-size:11px;color:var(--text3);flex-shrink:0;white-space:nowrap}
+
+/* ── GUIDE PAGE ── */
+.gcats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.gcat{padding:6px 14px;border-radius:var(--rp);border:1.5px solid #C8E8EF;background:#fff;cursor:pointer;font-size:12px;font-weight:700;color:var(--text2);transition:.15s}
+.gcat.active{background:var(--teal);border-color:var(--teal);color:#fff}
+.gcard{background:#fff;border-radius:var(--r);padding:14px;margin-bottom:10px;border:1px solid #DFF0F5}
+.gcard h3{font-size:14px;font-weight:700;margin-bottom:10px}
+.chk-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #F0F7FA}
+.chk-item:last-child{border-bottom:none}
+.chk-item input[type=checkbox]{width:17px;height:17px;accent-color:var(--teal);cursor:pointer;flex-shrink:0}
+.chk-label{flex:1;font-size:13px;cursor:pointer}
+.chk-label.done{text-decoration:line-through;color:var(--text3)}
+.qty-wrap{display:flex;align-items:center;gap:5px}
+.qty-btn{width:22px;height:22px;border-radius:50%;border:1px solid #C8E8EF;background:#fff;color:var(--teal);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;line-height:1}
+.qty-n{font-size:13px;font-weight:700;min-width:16px;text-align:center}
+.del-btn{color:var(--text3);cursor:pointer;background:none;border:none;font-size:16px;padding:2px 4px}
+.add-row{display:flex;gap:7px;margin-top:10px}
+.add-input{flex:1;padding:8px 12px;border-radius:10px;border:1px solid #C8E8EF;font-size:13px;font-family:inherit;outline:none;background:#fff;color:var(--text)}
+.add-btn{padding:8px 14px;border-radius:10px;background:var(--teal);color:#fff;border:none;cursor:pointer;font-size:14px;font-weight:700}
+.sos-card{background:#FFF0EB;border-radius:12px;padding:12px;margin-bottom:8px;display:flex;align-items:center;gap:12px}
+.sos-num{font-size:24px;font-weight:700;color:#C04A20;min-width:48px}
+.sos-info p{font-size:13px;font-weight:500;color:#7B2D0D}
+.sos-info span{font-size:11px;color:#C04A20}
+.rules-item{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #F0F7FA;align-items:flex-start;font-size:13px;color:var(--text2);line-height:1.5}
+.rules-item:last-child{border-bottom:none}
+.doc-btn{display:flex;align-items:center;gap:12px;padding:10px;background:var(--teal-bg);border-radius:10px;margin-bottom:8px;cursor:pointer;border:none;width:100%;text-align:left}
+.doc-btn span{font-size:13px;font-weight:500;color:var(--text)}
+.doc-btn small{font-size:11px;color:var(--text3)}
+
+/* ── WEATHER PAGE ── */
+.wx-card{background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;border:1px solid #DFF0F5}
+.wx-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.wx-day{font-size:13px;font-weight:700}
+.wx-icon{font-size:30px}
+.wx-temps{display:flex;gap:10px;align-items:baseline;margin-bottom:8px}
+.wx-main-t{font-size:27px;font-weight:700;color:var(--teal)}
+.wx-feel{font-size:12px;color:var(--text2)}
+.wx-outfit{background:var(--teal-bg);border-radius:10px;padding:8px 12px;font-size:12px;color:#0F6E56;margin-bottom:6px}
+.wx-note{font-size:11px;color:var(--text3)}
+
+/* ── ROUTE MAP ── */
+.route-map{background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;border:1px solid #DFF0F5}
+.route-stop{display:flex;gap:12px;position:relative;padding-bottom:12px}
+.route-stop:last-child{padding-bottom:0}
+.route-stop::before{content:'';position:absolute;left:5px;top:14px;bottom:0;width:2px;background:#CBE9EF}
+.route-stop:last-child::before{display:none}
+.rs-dot{width:12px;height:12px;border-radius:50%;background:var(--teal);border:2px solid #fff;outline:2px solid var(--teal);flex-shrink:0;margin-top:3px}
+.rs-info p{font-size:13px;font-weight:500;color:var(--text)}
+.rs-info span{font-size:11px;color:var(--text3)}
+
+/* ── TABBAR ── */
+.tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:rgba(255,255,255,.95);border-top:1px solid #DFF0F5;display:flex;padding:8px 0 16px;z-index:100;backdrop-filter:blur(8px)}
+.tbtn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px;cursor:pointer;color:var(--text3);border:none;background:none;font-family:inherit}
+.tbtn.active{color:var(--teal)}
+.tbtn-icon{font-size:22px}
+.tbtn span{font-size:10px;font-weight:700}
+
+/* ── SYNC STATUS BAR ── */
+.sync-bar{display:flex;align-items:center;gap:6px;padding:6px 18px;background:rgba(45,197,180,.08);border-bottom:1px solid rgba(45,197,180,.15);font-size:11px;color:var(--text3)}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-top">
+    <div>
+      <div style="font-size:12px;opacity:.85">🌺 出發囉！</div>
+      <h1>沖繩夏日自駕遊</h1>
+      <div class="hdr-sub">2026/09/28－10/01 · 4天3夜 · 自駕探索</div>
+    </div>
+    <div class="hdr-icons">
+      <button class="hdr-btn" onclick="forceSync()" title="手動同步">🔄</button>
+      <button class="hdr-btn" onclick="showShareTip()" title="分享">🔗</button>
+    </div>
+  </div>
+</div>
+
+<!-- SYNC STATUS -->
+<div class="sync-bar" id="syncBar">
+  <div class="sync-dot" id="syncDot"></div>
+  <span id="syncMsg">初始化中...</span>
+</div>
+
+<!-- DAY TABS -->
+<div class="dtabs-wrap">
+  <div class="dtabs" id="dayTabs">
+    <div class="dtab active" onclick="switchDay(1)"><span class="dtab-d">Day 1</span><span class="dtab-l">09/28 一</span></div>
+    <div class="dtab" onclick="switchDay(2)"><span class="dtab-d">Day 2</span><span class="dtab-l">09/29 二</span></div>
+    <div class="dtab" onclick="switchDay(3)"><span class="dtab-d">Day 3</span><span class="dtab-l">09/30 三</span></div>
+    <div class="dtab" onclick="switchDay(4)"><span class="dtab-d">Day 4</span><span class="dtab-l">10/01 四</span></div>
+  </div>
+</div>
+
+<!-- TRIP PAGE -->
+<div class="page active" id="page-trip">
+  <div id="tripContent"></div>
+</div>
+
+<!-- GUIDE PAGE -->
+<div class="page" id="page-guide">
+  <div class="gcats" id="guideCats">
+    <div class="gcat active" onclick="switchGuide('pack')">🎒 行李</div>
+    <div class="gcat" onclick="switchGuide('rules')">📋 規範</div>
+    <div class="gcat" onclick="switchGuide('sos')">🆘 緊急</div>
+    <div class="gcat" onclick="switchGuide('docs')">📁 文件</div>
+  </div>
+  <div id="guideContent"></div>
+</div>
+
+<!-- WEATHER PAGE -->
+<div class="page" id="page-weather">
+  <div id="weatherContent"></div>
+</div>
+
+<!-- TABBAR -->
+<div class="tabbar">
+  <button class="tbtn active" id="tab-trip" onclick="switchTab('trip')">
+    <div class="tbtn-icon">📅</div><span>行程</span>
+  </button>
+  <button class="tbtn" id="tab-guide" onclick="switchTab('guide')">
+    <div class="tbtn-icon">📖</div><span>指南</span>
+  </button>
+  <button class="tbtn" id="tab-weather" onclick="switchTab('weather')">
+    <div class="tbtn-icon">🌤</div><span>天氣</span>
+  </button>
+</div>
+
+<!-- NOTE MODAL -->
+<div class="modal-bg" id="noteModal">
+  <div class="modal">
+    <h3 id="noteTitle">新增備註</h3>
+    <textarea id="noteText" placeholder="輸入備註、心得、提醒..."></textarea>
+    <div class="modal-btns">
+      <button class="modal-cancel" onclick="closeNote()">取消</button>
+      <button class="modal-save" onclick="saveNote()">儲存同步</button>
+    </div>
+  </div>
+</div>
+
+<!-- SHARE TIP MODAL -->
+<div class="modal-bg" id="shareModal">
+  <div class="modal">
+    <h3>📤 分享給旅伴</h3>
+    <div style="background:#E6F8F6;border-radius:10px;padding:12px;margin:8px 0;font-size:13px;color:#0F6E56;word-break:break-all" id="shareUrl"></div>
+    <p style="font-size:12px;color:var(--text2);margin-top:8px">旅伴打開這個連結，不需要登入，即可看到最新行程！每次你更新備註或照片，他們重新整理頁面就會同步。</p>
+    <div class="modal-btns" style="margin-top:12px">
+      <button class="modal-cancel" onclick="document.getElementById('shareModal').classList.remove('open')">關閉</button>
+      <button class="modal-save" onclick="copyUrl()">複製連結</button>
+    </div>
+  </div>
+</div>
+
+<!-- FILE INPUT -->
+<input type="file" id="photoInput" accept="image/*" style="display:none" onchange="handlePhoto(event)">
+
+<script>
+const TRIP_DATA = {
+  1:{
+    icon:'✈️',title:'抵達日',meta:'那霸機場 → 沖繩北部',
+    weather:'晴時多雲・31°C・體感35°C・UV高',
+    outfit:'👕 透氣背心＋短褲＋薄外套（室內冷氣強）',
+    spots:[
+      {id:'d1s1',time:'15:45',dot:'',cat:'move',badge:'交通',bcat:'move',name:'那霸機場抵達',
+       sub:'出關後前往租車公司接駁巴士站。取車辦理約 1.5–2 小時。記得拍照記錄車況，購買甲乙兩全保險。',
+       tags:[{c:'tag-gray',t:'🚗 靠左行駛'},{c:'tag-gray',t:'⛽ 確認滿油'}],
+       tip:'取車時務必拍下車輛四周照片，還車時有任何疑問都能自保！',
+       map:'https://maps.google.com/?q=那覇空港+レンタカー'},
+      {id:'d1s2',time:'16:00',dot:'minor',cat:'sight',badge:'景點',bcat:'sight',name:'機場明信片蓋章',
+       sub:'機場內設有沖繩限定紀念章台。買張明信片蓋好章寄給自己，停留約 20 分鐘。',
+       tags:[{c:'tag-teal',t:'📮 限定紀念章'}],tip:null,map:null},
+      {id:'d1s3',time:'17:00',dot:'',cat:'move',badge:'交通',bcat:'move',name:'驅車前往沖繩北部',
+       sub:'走沖繩自動車道（高速）往北，車程約 1.5 小時。建議開啟 Google Maps 離線地圖備用。',
+       tags:[{c:'tag-gray',t:'🛣️ 高速 1.5 hr'}],tip:null,
+       map:'https://maps.google.com/?q=今帰仁村'},
+      {id:'d1s4',time:'18:30',dot:'food',cat:'food',badge:'晚餐',bcat:'food',name:'晚餐 + 便利商店補貨',
+       sub:'北部沿途覓食，推薦名護市便利商店或餐廳，補充明天水族館乾糧和飲料。',
+       tags:[{c:'tag-orange',t:'🍱 沖繩弁当'},{c:'tag-teal',t:'🥤 ORION 冰啤'}],tip:null,
+       map:'https://maps.google.com/?q=名護市+コンビニ'},
+      {id:'d1s5',time:'20:30',dot:'hotel',cat:'hotel',badge:'住宿',bcat:'hotel',name:'Comfort Villa YAGAJI 入住',
+       sub:'屋我地島度假型別墅，Check in，整理行李休息。明日 8:30 退房，古宇利大橋清晨最美！',
+       tags:[{c:'tag-gray',t:'🅿️ 免費停車'}],tip:'確認明日退房時間，提前整理行李。',
+       map:'https://maps.google.com/?q=Comfort+Villa+YAGAJI'},
+    ]
+  },
+  2:{
+    icon:'🌊',title:'北部秘境 & 水族館',meta:'古宇利 → 美麗海 → 備瀬',
+    weather:'大晴天・32°C・體感37°C・UV極高',
+    outfit:'👙 防曬衣＋泳衣底層＋SPF50防曬乳必備',
+    spots:[
+      {id:'d2s1',time:'8:30',dot:'minor',cat:'move',badge:'交通',bcat:'move',name:'退房 · 出發',
+       sub:'整理行李放車廂，確認油量充足再出發。',tags:[],tip:null,map:null},
+      {id:'d2s2',time:'8:45',dot:'',cat:'sight',badge:'景點',bcat:'sight',name:'古宇利大橋 + 心形岩',
+       sub:'ハートロック！停車後步行約 5 分鐘。退潮時才能走近岩石旁，橋上空景無敵。停留約 60–75 分鐘。',
+       tags:[{c:'tag-teal',t:'📸 心形岩必拍'},{c:'tag-gray',t:'🅿️ 免費停車'}],
+       tip:'清晨光線最美！順光拍攝，穿亮色衣服更上相。退潮才能靠近心形岩。',
+       map:'https://maps.google.com/?q=古宇利大橋+ハートロック'},
+      {id:'d2s3',time:'11:00',dot:'food',cat:'food',badge:'午餐',bcat:'food',name:'KOURI SHRIMP 蝦蝦飯',
+       sub:'古宇利島必吃蝦料理，現點現做！建議 10:45 前到排隊，停留約 40 分鐘。',
+       tags:[{c:'tag-orange',t:'🍤 蒜香蝦飯必吃'},{c:'tag-teal',t:'⏰ 早點排隊'}],tip:null,
+       map:'https://maps.google.com/?q=KOURI+SHRIMP'},
+      {id:'d2s4',time:'13:00',dot:'',cat:'sight',badge:'景點',bcat:'sight',name:'沖繩美麗海水族館',
+       sub:'直接導航「P7 立體停車場」，有遮蔽最近。建議停留 3–3.5 小時。17:00 海豚秀最後一場！',
+       tags:[{c:'tag-teal',t:'🐋 鯨鯊'},{c:'tag-gray',t:'🅿️ P7立體停車'},{c:'tag-gray',t:'⏱️ 停留3小時'}],
+       tip:'鯨鯊拍攝：關閃光燈、連拍模式！海豚秀場次：10:30 / 11:30 / 13:00 / 15:00 / 17:00。',
+       map:'https://maps.google.com/?q=沖縄美ら海水族館',aqua:true},
+      {id:'d2s5',time:'17:30',dot:'',cat:'sight',badge:'景點',bcat:'sight',name:'備瀬福木林道',
+       sub:'水族館車程僅 3 分鐘！百年福木林道走到底是眺望伊江島的海灘，黃昏光線絕美。停留約 40 分鐘。',
+       tags:[{c:'tag-teal',t:'📸 伊江島日落'},{c:'tag-teal',t:'🌲 百年福木林'}],tip:null,
+       map:'https://maps.google.com/?q=備瀬のフクギ並木'},
+      {id:'d2s6',time:'18:30',dot:'food',cat:'food',badge:'晚餐',bcat:'food',name:'晚餐 — 名護周邊',
+       sub:'百年古家 大家 Ufuya（可預約，沖繩古民家料理）或 岸本食堂（家庭料理，無需預約）。',
+       tags:[{c:'tag-orange',t:'🏠 百年古家'},{c:'tag-orange',t:'🍛 岸本食堂'}],tip:null,
+       map:'https://maps.google.com/?q=百年古家+大家'},
+      {id:'d2s7',time:'20:00',dot:'hotel',cat:'hotel',badge:'住宿',bcat:'hotel',name:'Hotel AlaCOOJU Okinawa 入住',
+       sub:'美國村附近，Check in，整理行李。明日從港川外人住宅出發。',
+       tags:[{c:'tag-gray',t:'🅿️ 確認飯店停車'}],tip:null,
+       map:'https://maps.google.com/?q=Hotel+AlaCOOJU+Okinawa'},
+    ]
+  },
+  3:{
+    icon:'🏙️',title:'那霸文青漫遊日',meta:'港川 → 達摩寺 → 暖暮 → 國際通',
+    weather:'晴時多雲・31°C・體感36°C・下午短暫陣雨',
+    outfit:'👗 寬鬆洋裝或短袖＋涼鞋，帶折疊傘',
+    spots:[
+      {id:'d3s1',time:'9:00',dot:'',cat:'shop',badge:'購物',bcat:'shop',name:'港川外人住宅',
+       sub:'美軍眷舍改建的文青聚落！逛 Cocoroar Cafe、Houki Boshi 可麗露、THE FLAVOR DESIGN STORE OKINAWA。停留約 90 分鐘。',
+       tags:[{c:'tag-teal',t:'☕ Cocoroar Cafe'},{c:'tag-orange',t:'🍮 Houki Boshi 可麗露'},{c:'tag-gray',t:'🛍️ FLAVOR DESIGN'}],
+       tip:'白色系服裝配上美式平房外牆，照片顏色超好看！建議平日早上前往人少。',
+       map:'https://maps.google.com/?q=港川外人住宅'},
+      {id:'d3s2',time:'10:30',dot:'',cat:'sight',badge:'景點',bcat:'sight',name:'達摩寺',
+       sub:'琉球瑞雲達摩寺，獨特朱紅建築，達摩造型擺設超好拍！停留約 30 分鐘。',
+       tags:[{c:'tag-teal',t:'📸 達摩造型打卡'},{c:'tag-gray',t:'⏱️ 停留30分'}],tip:null,
+       map:'https://maps.google.com/?q=達摩寺+那覇'},
+      {id:'d3s3',time:'11:15',dot:'food',cat:'food',badge:'午餐',bcat:'food',name:'暖暮拉麵',
+       sub:'那霸人氣排隊拉麵！建議 11:15 前到排隊，豚骨湯底濃郁。停留約 45 分鐘。',
+       tags:[{c:'tag-orange',t:'🍜 豚骨必吃'},{c:'tag-gray',t:'⏰ 11:15前到'}],tip:null,
+       map:'https://maps.google.com/?q=暖暮+那覇'},
+      {id:'d3s4',time:'13:00',dot:'',cat:'shop',badge:'購物',bcat:'shop',name:'國際通大採購',
+       sub:'沖繩最熱鬧購物街！買 ちんすこう、紅芋塔、琉球玻璃、ORION 限定罐。逛 わしたショップ 品項最齊全。',
+       tags:[{c:'tag-gray',t:'🎁 ちんすこう'},{c:'tag-gray',t:'🍠 紅芋塔'},{c:'tag-teal',t:'🍺 ORION 限定'}],
+       tip:'わしたショップ 是沖繩限定品最齊全的店，記得留行李箱空間！',
+       map:'https://maps.google.com/?q=国際通り+那覇'},
+      {id:'d3s5',time:'20:30',dot:'hotel',cat:'hotel',badge:'住宿',bcat:'hotel',name:'Hotel AlaCOOJU Okinawa',
+       sub:'回飯店休息，整理行李，確認明日航班時間與還車時間。',
+       tags:[{c:'tag-gray',t:'🧳 提前打包行李'}],
+       tip:'建議今晚提前整理行李！還車至少預留 90 分鐘，含加油時間。',map:null},
+    ]
+  },
+  4:{
+    icon:'🛫',title:'返台日',meta:'首里城 → 最後掃貨 → 機場',
+    weather:'晴時多雲・30°C・體感33°C',
+    outfit:'👔 輕便服裝，提前打包好行李',
+    spots:[
+      {id:'d4s1',time:'9:00',dot:'',cat:'sight',badge:'景點',bcat:'sight',name:'首里城',
+       sub:'UNESCO 世界遺產！建議開門即入（9:00）。2019 大火後積極修復中，仍開放部分參觀。停留約 60–90 分鐘。',
+       tags:[{c:'tag-teal',t:'📸 朱紅城門'},{c:'tag-gray',t:'🅿️ 地下停車 ¥300/30分'}],
+       tip:'穿著有顏色的服裝與朱紅城牆對比，照片顏色非常跳！',
+       map:'https://maps.google.com/?q=首里城'},
+      {id:'d4s2',time:'11:00',dot:'food',cat:'food',badge:'最後掃貨',bcat:'food',name:'國際通最後採購',
+       sub:'買 ちんすこう、紅芋塔（冷藏）、ORION 限定罐、海葡萄、泡盛。記得留時間包裝易碎品。',
+       tags:[{c:'tag-orange',t:'🎁 ちんすこう'},{c:'tag-orange',t:'🍠 紅芋塔（冷藏）'}],tip:null,
+       map:'https://maps.google.com/?q=国際通り+那覇'},
+      {id:'d4s3',time:'13:00',dot:'',cat:'move',badge:'交通',bcat:'move',name:'還車 → 那霸機場',
+       sub:'預留還車時間至少 90 分鐘！還車前先到 Eneos 油站加滿油（機場附近最近），再前往還車場，接駁巴士到航廈。',
+       tags:[{c:'tag-gray',t:'⛽ 還車前加滿油'},{c:'tag-gray',t:'⏰ 提前90分出發'},{c:'tag-gray',t:'🚌 免費接駁'}],
+       tip:'沖繩 ETC 高速費確認是否包含在租車費用，避免額外費用！滿油還車避免罰款。',
+       map:'https://maps.google.com/?q=那覇空港+レンタカー返却'},
+    ]
+  }
+};
+
+const WX_DATA = [
+  {day:'Day 1 · 09/28 一',icon:'⛅',tmp:'31°C',feel:'35°C',rain:'20%',uv:'高 8',wind:'東北風 3 級',
+   outfit:'透氣背心＋短褲＋薄外套（室內冷氣超強）',note:'抵達日，偶有雲層，適合逛街'},
+  {day:'Day 2 · 09/29 二',icon:'☀️',tmp:'32°C',feel:'37°C',rain:'10%',uv:'極高 10',wind:'南風 2 級',
+   outfit:'泳衣底層＋防曬外套＋SPF50防曬乳必備',note:'北部晴朗，水族館好時機！'},
+  {day:'Day 3 · 09/30 三',icon:'🌤',tmp:'31°C',feel:'36°C',rain:'25%',uv:'高 9',wind:'南風 3 級',
+   outfit:'寬鬆洋裝或短袖＋涼鞋＋折疊傘備用',note:'下午可能短暫陣雨，帶傘出門'},
+  {day:'Day 4 · 10/01 四',icon:'⛅',tmp:'30°C',feel:'33°C',rain:'20%',uv:'中 6',wind:'東風 2 級',
+   outfit:'輕便服裝，行李箱日，帶雨具備用',note:'返台日，早上天氣佳，下午注意天氣'},
+];
+
+const PACK_DEFAULTS = {
+  backpack:{name:'隨身背包',emoji:'🎒',items:[
+    {id:'bp1',n:'護照 + 影本',q:1,done:false},
+    {id:'bp2',n:'手機 + 充電線',q:1,done:false},
+    {id:'bp3',n:'信用卡 + 日圓現金',q:1,done:false},
+    {id:'bp4',n:'防曬乳 SPF50',q:1,done:false},
+    {id:'bp5',n:'口罩（備用）',q:3,done:false},
+    {id:'bp6',n:'耳機',q:1,done:false},
+  ]},
+  carry:{name:'手提行李（機艙）',emoji:'💼',items:[
+    {id:'c1',n:'換洗衣物 1 套（防萬一）',q:1,done:false},
+    {id:'c2',n:'相機 + 記憶卡',q:1,done:false},
+    {id:'c3',n:'行動電源（≤20000mAh）',q:1,done:false},
+    {id:'c4',n:'藥物（暈車/感冒/腸胃）',q:1,done:false},
+    {id:'c5',n:'筆電 / 平板',q:1,done:false},
+  ]},
+  check:{name:'托運行李',emoji:'🧳',items:[
+    {id:'ck1',n:'夏季服裝',q:4,done:false},
+    {id:'ck2',n:'泳衣',q:2,done:false},
+    {id:'ck3',n:'防曬外套',q:1,done:false},
+    {id:'ck4',n:'涼鞋 + 運動鞋',q:2,done:false},
+    {id:'ck5',n:'洗漱用品',q:1,done:false},
+    {id:'ck6',n:'雨傘 / 折疊傘',q:1,done:false},
+    {id:'ck7',n:'備用購物袋（帶回伴手禮）',q:3,done:false},
+  ]},
+  shop:{name:'日本購物清單',emoji:'🛒',items:[
+    {id:'sh1',n:'ちんすこう（金楚糕）',q:3,done:false},
+    {id:'sh2',n:'紅芋塔',q:2,done:false},
+    {id:'sh3',n:'ORION 啤酒限定罐',q:6,done:false},
+    {id:'sh4',n:'泡盛（沖繩米酒）',q:1,done:false},
+    {id:'sh5',n:'海葡萄（海ぶどう）',q:2,done:false},
+    {id:'sh6',n:'琉球玻璃工藝品',q:1,done:false},
+  ]}
+};
+
+// ─── STATE ───
+let curDay=1, curTab='trip', curGuide='pack';
+let noteTarget=null;
+let photoTarget=null;
+let userNotes={};
+let userPhotos={};
+let packData=JSON.parse(JSON.stringify(PACK_DEFAULTS));
+let syncStatus='idle';
+let lastSynced=null;
+
+// ─── STORAGE (Claude Artifact API with localStorage fallback) ───
+const hasCloudStorage = typeof window.storage !== 'undefined' && window.storage !== null;
+
+async function storageGet(key){
+  if(!hasCloudStorage) return null;
+  try{
+    const r=await window.storage.get(key,true);
+    return r?JSON.parse(r.value):null;
+  }catch(e){return null}
+}
+async function storageSet(key,val){
+  if(!hasCloudStorage) return false;
+  try{
+    await window.storage.set(key,JSON.stringify(val),true);
+    return true;
+  }catch(e){return false}
+}
+
+function setSyncStatus(s,msg){
+  syncStatus=s;
+  const dot=document.getElementById('syncDot');
+  const txt=document.getElementById('syncMsg');
+  dot.className='sync-dot'+(s==='syncing'?' syncing':s==='err'?' err':'');
+  if(s==='ok'){
+    const t=new Date().toLocaleTimeString('zh-Hant',{hour:'2-digit',minute:'2-digit'});
+    txt.textContent='已同步 · 旅伴打開連結即可看到 · '+t;
+    lastSynced=t;
+  }else if(s==='syncing'){txt.textContent=msg||'同步中...'}
+  else if(s==='err'){txt.textContent='同步失敗，資料已存本機'}
+  else if(s==='local'){txt.textContent=msg||'本機模式'}
+  else{txt.textContent='離線模式（本機）'}
+}
+
+async function loadFromCloud(){
+  setSyncStatus('syncing','讀取資料...');
+  try{
+    if(hasCloudStorage){
+      const [notes,photos,pack]=await Promise.all([
+        storageGet('okinawa:notes'),
+        storageGet('okinawa:photos'),
+        storageGet('okinawa:pack'),
+      ]);
+      if(notes) userNotes=notes;
+      if(photos) userPhotos=photos;
+      if(pack) packData=pack;
+      setSyncStatus('ok');
+    }else{
+      loadLocal();
+      setSyncStatus('local','使用本機儲存（部署後自動升級）');
+    }
+  }catch(e){
+    setSyncStatus('err');
+    loadLocal();
+  }
+  renderCurrent();
+}
+
+async function saveToCloud(){
+  saveLocal(); // always save local first as backup
+  if(!hasCloudStorage){
+    setSyncStatus('local','已儲存至本機');
+    return;
+  }
+  setSyncStatus('syncing','同步中...');
+  const ok=await Promise.all([
+    storageSet('okinawa:notes',userNotes),
+    storageSet('okinawa:photos',userPhotos),
+    storageSet('okinawa:pack',packData),
+  ]);
+  if(ok.every(Boolean)){setSyncStatus('ok')}
+  else{setSyncStatus('err')}
+}
+
+function saveLocal(){
+  try{
+    localStorage.setItem('ok_notes',JSON.stringify(userNotes));
+    localStorage.setItem('ok_photos',JSON.stringify(userPhotos));
+    localStorage.setItem('ok_pack',JSON.stringify(packData));
+  }catch(e){}
+}
+function loadLocal(){
+  try{
+    const n=localStorage.getItem('ok_notes');
+    const p=localStorage.getItem('ok_photos');
+    const pk=localStorage.getItem('ok_pack');
+    if(n) userNotes=JSON.parse(n);
+    if(p) userPhotos=JSON.parse(p);
+    if(pk) packData=JSON.parse(pk);
+  }catch(e){}
+}
+
+async function forceSync(){
+  await saveToCloud();
+  renderCurrent();
+}
+
+// ─── RENDER ───
+function renderCurrent(){
+  if(curTab==='trip') renderTrip();
+  else if(curTab==='guide') renderGuide(curGuide);
+  else renderWeather();
+}
+
+function renderTrip(){
+  const d=TRIP_DATA[curDay];
+  let h=`<div class="day-hero"><div class="dh-icon">${d.icon}</div><div class="dh-info">
+    <h2>${d.title}</h2>
+    <div class="dh-meta">${d.meta}</div>
+    <div class="dh-wx">🌡️ ${d.weather}</div>
+  </div></div>
+  <div style="background:#E6F8F6;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:12px;color:#0F6E56">${d.outfit}</div>
+  <div class="slabel">今日行程</div>
+  <div class="timeline">`;
+
+  d.spots.forEach(s=>{
+    const noteKey='note:'+s.id;
+    const photoKey='photo:'+s.id;
+    const note=userNotes[noteKey]||'';
+    const photos=userPhotos[photoKey]||[];
+    const dotCls=s.bcat==='hotel'?' hotel':s.bcat==='food'?' food':s.dot==='minor'?' minor':'';
+    h+=`<div class="titem">
+      <div class="ttime">${s.time}</div>
+      <div class="tdot${dotCls}"></div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-name">${s.name}</div>
+          <div class="badge b-${s.bcat}">${s.badge}</div>
+        </div>
+        <div class="card-sub">${s.sub}</div>`;
+    if(s.tags&&s.tags.length){
+      h+=`<div class="tags">${s.tags.map(t=>`<div class="tag ${t.c}">${t.t}</div>`).join('')}</div>`;
+    }
+    if(s.tip) h+=`<div class="card-tip">💡 ${s.tip}</div>`;
+    if(s.aqua) h+=renderAqua();
+    if(note) h+=`<div style="background:#F3F4F6;border-radius:10px;padding:9px 12px;margin-top:8px;font-size:12px;color:var(--text2);line-height:1.5">📝 ${note}</div>`;
+    if(photos.length){
+      h+=`<div class="photo-row">${photos.map(p=>`<img src="${p}" class="photo-thumb" alt="旅記">`).join('')}`;
+      h+=`<div class="photo-add js-photo" data-id="${s.id}">+</div></div>`;
+    }
+    h+=`<div class="card-actions">`;
+    if(s.map) h+=`<a href="${s.map}" class="btn-nav">🗺️ 導航</a>`;
+    h+=`<button class="btn-sec js-note" data-id="${s.id}">📝 ${note?'編輯':'備註'}</button>`;
+    if(!photos.length) h+=`<button class="btn-sec js-photo" data-id="${s.id}">📷 旅記</button>`;
+    h+=`</div></div></div>`;
+  });
+  h+=`</div><div style="height:8px"></div>`;
+  document.getElementById('tripContent').innerHTML=h;
+  // event delegation — no inline JS strings needed
+  document.getElementById('tripContent').addEventListener('click',function handler(e){
+    const noteBtn=e.target.closest('.js-note');
+    const photoBtn=e.target.closest('.js-photo');
+    if(noteBtn){
+      const id=noteBtn.dataset.id;
+      // find spot name from data
+      let spotName=id;
+      Object.values(TRIP_DATA).forEach(day=>{
+        const found=day.spots.find(s=>s.id===id);
+        if(found) spotName=found.name;
+      });
+      openNote(id,spotName);
+    }
+    if(photoBtn){ openPhoto(photoBtn.dataset.id) }
+  });
+}
+
+function renderAqua(){
+  const steps=[
+    {t:'4F 漁夫之門 → 3F 珊瑚礁之旅・珊瑚之海・觸摸池（海星海參）',d:'約30分'},
+    {t:'2F 黑潮之海・金氏紀錄巨型壓克力窗・鯨鯊 + 鬼蝠魟！',d:'約60分'},
+    {t:'1F 深層之海・200m 以下深海奇特生物・發光魚',d:'約20分'},
+    {t:'戶外・海龜館 + 海牛館（美人魚原型）・沿指標往海邊走',d:'約30分'},
+    {t:'海豚劇場 場次：10:30 / 11:30 / 13:00 / 15:00 / 17:00',d:'約20分'},
+  ];
+  return`<div class="aqua-box"><div class="aqua-title">🗺️ 推薦參觀路線（從高往低走）</div>${steps.map(s=>`<div class="aqua-row"><div class="aqua-dot"></div><div class="aqua-text">${s.t}</div><div class="aqua-dur">${s.d}</div></div>`).join('')}</div>`;
+}
+
+function renderWeather(){
+  let h=`<div class="slabel" style="margin-top:4px">每日天氣預報</div>`;
+  WX_DATA.forEach(w=>{
+    h+=`<div class="wx-card">
+      <div class="wx-top"><div class="wx-day">${w.day}</div><div class="wx-icon">${w.icon}</div></div>
+      <div class="wx-temps"><div class="wx-main-t">${w.tmp}</div><div class="wx-feel">體感 ${w.feel} · 降雨 ${w.rain} · UV ${w.uv} · ${w.wind}</div></div>
+      <div class="wx-outfit">👗 ${w.outfit}</div>
+      <div class="wx-note">${w.note}</div>
+    </div>`;
+  });
+  h+=`<div class="slabel">行程路線圖</div><div class="route-map">`;
+  const stops=[
+    {n:'✈️ 那霸機場（OKA）抵達',s:'Day 1 · 取車出發'},
+    {n:'🌉 古宇利大橋 + 心形岩',s:'Day 2 · 車程 1.5 hr'},
+    {n:'🐋 沖繩美麗海水族館',s:'Day 2 · 車程 20 min'},
+    {n:'🌲 備瀬福木林道',s:'Day 2 · 車程 3 min'},
+    {n:'🏘️ 港川外人住宅',s:'Day 3 · 南下 60 min'},
+    {n:'🍜 暖暮拉麵 + 國際通',s:'Day 3 · 那霸市區'},
+    {n:'🏯 首里城',s:'Day 4 · 上午'},
+    {n:'✈️ 那霸機場出發返台',s:'Day 4 · 傍晚'},
+  ];
+  h+=stops.map(s=>`<div class="route-stop"><div class="rs-dot"></div><div class="rs-info"><p>${s.n}</p><span>${s.s}</span></div></div>`).join('');
+  h+=`</div>`;
+  document.getElementById('weatherContent').innerHTML=h;
+}
+
+function renderGuide(cat){
+  curGuide=cat;
+  document.querySelectorAll('.gcat').forEach((el,i)=>{
+    el.classList.toggle('active',['pack','rules','sos','docs'][i]===cat);
+  });
+  let h='';
+  if(cat==='pack'){
+    Object.entries(packData).forEach(([key,sec])=>{
+      h+=`<div class="gcard" data-sec="${key}"><h3>${sec.emoji} ${sec.name}</h3>`;
+      sec.items.forEach((item,idx)=>{
+        h+=`<div class="chk-item">
+          <input type="checkbox" class="js-chk" data-key="${key}" data-idx="${idx}" id="chk_${key}_${idx}" ${item.done?'checked':''}>
+          <label for="chk_${key}_${idx}" class="chk-label${item.done?' done':''}">${item.n}</label>
+          <div class="qty-wrap">
+            <button class="qty-btn js-qty" data-key="${key}" data-idx="${idx}" data-d="-1">－</button>
+            <span class="qty-n">${item.q}</span>
+            <button class="qty-btn js-qty" data-key="${key}" data-idx="${idx}" data-d="1">＋</button>
+          </div>
+          <button class="del-btn js-del" data-key="${key}" data-idx="${idx}">🗑</button>
+        </div>`;
+      });
+      h+=`<div class="add-row">
+        <input class="add-input" id="add_${key}" placeholder="新增項目...">
+        <button class="add-btn js-add" data-key="${key}">＋</button>
+      </div></div>`;
+    });
+  }else if(cat==='rules'){
+    const rules=[
+      ['🚗','靠左行駛！台灣駕照需附中文翻譯本（監理站申請）。'],
+      ['⛽','還車前務必加滿油！找 Eneos 或出光油站，機場附近最方便。'],
+      ['🚬','禁止在非指定區域吸菸，餐廳大多全面禁菸，違者最高罰 ¥30,000。'],
+      ['🗑️','垃圾請帶走或投入指定垃圾桶，街道垃圾桶很少。'],
+      ['💴','部分小店只收現金，那霸機場和 7-11 ATM 可提款。'],
+      ['📱','建議事先辦好日本 SIM 卡或 eSIM，機場也可辦理。'],
+      ['🙏','寺廟神社請脫帽，拍照前確認是否允許，保持安靜。'],
+      ['🛣️','沖繩高速 ETC 費確認是否包含在租車費用，避免額外收費。'],
+    ];
+    h+=`<div class="gcard"><h3>📋 日本旅遊重要規範</h3>${rules.map(r=>`<div class="rules-item"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')}</div>`;
+  }else if(cat==='sos'){
+    h+=`<div class="gcard"><h3>🆘 緊急聯絡資訊</h3>
+      <div class="sos-card"><div class="sos-num">110</div><div class="sos-info"><p>警察報案</p><span>遺失・事故・犯罪</span></div></div>
+      <div class="sos-card"><div class="sos-num">119</div><div class="sos-info"><p>消防救護</p><span>急救・火災・救難</span></div></div>
+      <div class="sos-card" style="background:#EEF0FF">
+        <div class="sos-num" style="color:#3A35A0;font-size:22px">🇹🇼</div>
+        <div class="sos-info"><p style="color:#26215C">駐日台北代表處・那霸</p><span style="color:#534AB7">+81-98-862-7008</span></div>
+      </div>
+      <div class="sos-card" style="background:#E1F5EE">
+        <div class="sos-num" style="color:#0F6E56;font-size:22px">🏥</div>
+        <div class="sos-info"><p style="color:#04342C">那霸市立病院</p><span style="color:#1D9E75">098-884-5111</span></div>
+      </div>
+    </div>`;
+  }else if(cat==='docs'){
+    const docs=[
+      {e:'✈️',n:'航班資訊',s:'去程・回程班次確認'},
+      {e:'🏨',n:'飯店訂單',s:'Comfort Villa + Hotel AlaCOOJU'},
+      {e:'🚗',n:'自駕租車憑證',s:'Toyota Rent a Car'},
+      {e:'💳',n:'海外信用卡',s:'VISA 免手續費卡備用'},
+    ];
+    h+=`<div class="gcard"><h3>📁 旅遊文件總匯</h3>${docs.map(d=>`<button class="doc-btn"><span style="font-size:22px">${d.e}</span><div><span>${d.n}</span><br><small>${d.s}</small></div></button>`).join('')}
+    <div style="background:#FFFBEA;border-radius:10px;padding:10px 12px;font-size:12px;color:#7A5A00;margin-top:8px">
+      💡 建議將所有文件截圖存至手機相簿，或上傳至 Google Drive 備份，無網路也能查閱。
+    </div></div>`;
+  }
+  document.getElementById('guideContent').innerHTML=h;
+  // event delegation for pack section
+  document.getElementById('guideContent').addEventListener('change',function(e){
+    const el=e.target;
+    if(el.classList.contains('js-chk')){toggleChk(el.dataset.key,+el.dataset.idx)}
+  },{once:true});
+  document.getElementById('guideContent').addEventListener('click',function(e){
+    const el=e.target.closest('[data-key]');
+    if(!el) return;
+    if(el.classList.contains('js-qty')){chgQty(el.dataset.key,+el.dataset.idx,+el.dataset.d)}
+    else if(el.classList.contains('js-del')){delItem(el.dataset.key,+el.dataset.idx)}
+    else if(el.classList.contains('js-add')){addItem(el.dataset.key)}
+  },{once:true});
+}
+
+// ─── EVENTS ───
+function switchTab(t){
+  curTab=t;
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.getElementById('page-'+t).classList.add('active');
+  document.querySelectorAll('.tbtn').forEach(el=>el.classList.remove('active'));
+  document.getElementById('tab-'+t).classList.add('active');
+  renderCurrent();
+}
+function switchDay(d){
+  curDay=d;
+  document.querySelectorAll('.dtab').forEach((el,i)=>el.classList.toggle('active',i===d-1));
+  renderTrip();
+}
+function switchGuide(cat){renderGuide(cat)}
+
+function openNote(id,name){
+  noteTarget=id;
+  document.getElementById('noteTitle').textContent='📝 '+name;
+  document.getElementById('noteText').value=userNotes['note:'+id]||'';
+  document.getElementById('noteModal').classList.add('open');
+}
+function closeNote(){document.getElementById('noteModal').classList.remove('open')}
+async function saveNote(){
+  const val=document.getElementById('noteText').value.trim();
+  if(val) userNotes['note:'+noteTarget]=val;
+  else delete userNotes['note:'+noteTarget];
+  closeNote();
+  await saveToCloud();
+  renderTrip();
+}
+
+function openPhoto(id){
+  photoTarget=id;
+  document.getElementById('photoInput').value='';
+  document.getElementById('photoInput').click();
+}
+function handlePhoto(e){
+  if(!e.target.files[0]||!photoTarget) return;
+  const reader=new FileReader();
+  reader.onload=async ev=>{
+    const key='photo:'+photoTarget;
+    if(!userPhotos[key]) userPhotos[key]=[];
+    userPhotos[key].push(ev.target.result);
+    await saveToCloud();
+    renderTrip();
+  };
+  reader.readAsDataURL(e.target.files[0]);
+}
+
+function toggleChk(key,idx){
+  packData[key].items[idx].done=!packData[key].items[idx].done;
+  saveToCloud().then(()=>renderGuide(curGuide));
+}
+function chgQty(key,idx,d){
+  packData[key].items[idx].q=Math.max(1,packData[key].items[idx].q+d);
+  renderGuide(curGuide);
+}
+function delItem(key,idx){
+  packData[key].items.splice(idx,1);
+  saveToCloud().then(()=>renderGuide(curGuide));
+}
+function addItem(key){
+  const input=document.getElementById('add_'+key);
+  if(!input||!input.value.trim()) return;
+  const maxId=Math.max(0,...packData[key].items.map(i=>parseInt(i.id.replace(/\D/g,''))||0))+1;
+  packData[key].items.push({id:'u'+maxId,n:input.value.trim(),q:1,done:false});
+  input.value='';
+  saveToCloud().then(()=>renderGuide(curGuide));
+}
+
+function showShareTip(){
+  document.getElementById('shareUrl').textContent=window.location.href;
+  document.getElementById('shareModal').classList.add('open');
+}
+function copyUrl(){
+  navigator.clipboard.writeText(window.location.href).then(()=>{
+    document.getElementById('shareUrl').textContent='✅ 已複製！把這個連結傳給旅伴就完成了。';
+  });
+}
+
+// ─── INIT ───
+loadFromCloud();
+</script>
+</body>
+</html>
